@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FlowTime — Schedule smarter, lock in deeper, achieve more. All in one productivity app." />
+  <meta name="theme-color" content="#060608" />
+  <title>FlowTime — All in one productivity app</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-brand">
+      <span class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <circle cx="26" cy="26" r="13" stroke="currentColor" stroke-width="2.5" fill="none"/>
+          <path d="M26 16 L26 26 L33 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      FlowTime
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#premium">Premium</a>
+    </div>
+    <a href="flowtime/app.html" class="nav-cta">Launch app</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu hidden" id="mobile-menu">
+    <a href="#features">Features</a>
+    <a href="#compare">Compare</a>
+    <a href="#premium">Premium</a>
+    <a href="flowtime/app.html" class="mobile-cta">Launch app</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-content reveal">
+      <p class="eyebrow">Productivity · Focus · Goals</p>
+      <h1>
+        Increase your productivity<br />
+        and <em>focus better.</em>
+      </h1>
+      <p class="hero-sub">
+        Schedule your day, lock into deep work, and track every milestone — 
+        three powerful tools woven into one calm, focused experience.
+      </p>
+      <div class="hero-actions">
+        <a href="flowtime/app.html" class="btn btn-primary">
+          Get started free
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#features" class="btn btn-ghost">Explore features</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Core modules</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">AI</span>
+          <span class="stat-label">Powered by Gemini</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">1</span>
+          <span class="stat-label">App for everything</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal delay-1">
+      <div class="device-frame">
+        <div class="device-notch"></div>
+        <div class="device-screen">
+          <div class="mock-header">
+            <span class="mock-greeting">Good morning</span>
+            <span class="mock-name">Aziz</span>
+          </div>
+          <div class="mock-tabs">
+            <span class="mock-tab active">Schedule</span>
+            <span class="mock-tab">Lock In</span>
+            <span class="mock-tab">Goals</span>
+          </div>
+          <div class="mock-progress">
+            <div class="mock-prog-bar"><div class="mock-prog-fill"></div></div>
+            <span>4 of 6 tasks done</span>
+          </div>
+          <div class="mock-tasks">
+            <div class="mock-task urgent">
+              <div class="mock-check done"></div>
+              <div><strong>Deep work session</strong><small>09:00 – 11:00</small></div>
+            </div>
+            <div class="mock-task important">
+              <div class="mock-check"></div>
+              <div><strong>Review milestones</strong><small>11:30 – 12:00</small></div>
+            </div>
+            <div class="mock-task">
+              <div class="mock-check done"></div>
+              <div><strong>Team standup</strong><small>14:00 – 14:30</small></div>
+            </div>
+          </div>
+          <div class="mock-timer">
+            <div class="mock-ring">
+              <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"/><circle cx="40" cy="40" r="34" fill="none" stroke="url(#grad)" stroke-width="5" stroke-linecap="round" stroke-dasharray="214" stroke-dashoffset="54" transform="rotate(-90 40 40)"/><defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs></svg>
+              <span>25:00</span>
+            </div>
+            <div class="mock-goal">
+              <small>Launch my app</small>
+              <div class="mock-goal-bar"><div style="width:68%"></div></div>
+              <span>68%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float-card float-card-1">
+        <span class="fc-icon">🔥</span>
+        <div><strong>12 day streak</strong><small>Keep it going!</small></div>
+      </div>
+      <div class="float-card float-card-2">
+        <span class="fc-icon">✦</span>
+        <div><strong>AI Insight</strong><small>Try 50/10 sessions tomorrow</small></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="pillars" id="features">
+    <div class="section-head reveal">
+      <p class="eyebrow">Core functions</p>
+      <h2>Three pillars. One flow.</h2>
+      <p>Everything you need to manage time, protect focus, and reach your ambitions — without switching apps.</p>
+    </div>
+    <div class="pillar-grid">
+      <article class="pillar-card reveal" data-accent="emerald">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>To-do list</h3>
+        <p class="pillar-tag">Time management</p>
+        <p>Build your day manually or let AI craft the perfect schedule from your goals. Sort by urgency, track progress, and stay notified.</p>
+        <ul class="pillar-highlights">
+          <li>Manual timetable creation</li>
+          <li>Important / urgent sorting</li>
+          <li>Progress tracking</li>
+        </ul>
+      </article>
+      <article class="pillar-card reveal delay-1" data-accent="cyan">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Lock in</h3>
+        <p class="pillar-tag">Focus techniques</p>
+        <p>Pomodoro, custom timers, ambient sounds, and website blocking — compete on the global leaderboard while you work.</p>
+        <ul class="pillar-highlights">
+          <li>Custom focus timer</li>
+          <li>Website blocker</li>
+          <li>Worldwide leaderboard</li>
+        </ul>
+      </article>
+      <article class="pillar-card reveal delay-2" data-accent="violet">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <h3>Goal tracker</h3>
+        <p class="pillar-tag">Achieve ambitions</p>
+        <p>Set goals with milestones, visual progress bars, and deadlines. Integrates directly with Lock in sessions.</p>
+        <ul class="pillar-highlights">
+          <li>Up to 7 goals · 5 milestones</li>
+          <li>Visual progress bars</li>
+          <li>Lock in integration</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="compare" id="compare">
+    <div class="section-head reveal">
+      <p class="eyebrow">Free vs Premium</p>
+      <h2>Start free. Upgrade when you're ready.</h2>
+      <p>Every module ships with a generous free tier. Premium unlocks Gemini AI across the entire app.</p>
+    </div>
+
+    <div class="compare-tabs reveal" role="tablist">
+      <button class="compare-tab active" data-panel="todo" role="tab">To-do list</button>
+      <button class="compare-tab" data-panel="lockin" role="tab">Lock in</button>
+      <button class="compare-tab" data-panel="goals" role="tab">Goal tracker</button>
+    </div>
+
+    <div class="compare-panels reveal delay-1">
+      <div class="compare-panel active" id="panel-todo">
+        <div class="tier-col free">
+          <div class="tier-head">
+            <span class="tier-badge">Free</span>
+            <h4>Essential scheduling</h4>
+          </div>
+          <ul>
+            <li><span class="check">✓</span> Manual timetable creation</li>
+            <li><span class="check">✓</span> Sort by important / urgent conditions</li>
+            <li><span class="check">✓</span> Progress tracking — completed vs pending</li>
+            <li><span class="check">✓</span> Gmail notifications</li>
+          </ul>
+        </div>
+        <div class="tier-col premium">
+          <div class="tier-head">
+            <span class="tier-badge gemini">Gemini AI</span>
+            <h4>Intelligent scheduling</h4>
+          </div>
+          <ul>
+            <li><span class="check">✓</span> AI builds your schedule from goals & ambitions</li>
+            <li><span class="check">✓</span> Auto-ranks tasks by urgency & importance</li>
+            <li><span class="check">✓</span> Weekly monitoring & progress reports</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="compare-panel" id="panel-lockin">
+        <div class="tier-col free">
+          <div class="tier-head">
+            <span class="tier-badge">Free</span>
+            <h4>Deep focus basics</h4>
+          </div>
+          <ul>
+            <li><span class="check">✓</span> Custom focus timer</li>
+            <li><span class="check">✓</span> Website blocker — up to 10 sites</li>
+            <li><span class="check">✓</span> Worldwide leaderboard</li>
+            <li><span class="check">✓</span> 7 ambient background sounds</li>
+          </ul>
+        </div>
+        <div class="tier-col premium">
+          <div class="tier-head">
+            <span class="tier-badge gemini">Gemini AI</span>
+            <h4>Adaptive focus coaching</h4>
+          </div>
+          <ul>
+            <li><span class="check">✓</span> AI analyzes your most effective timer styles</li>
+            <li><span class="check">✓</span> Weekly AI challenges — e.g. "Try three 50/10 sessions"</li>
+            <li><span class="check">✓</span> Unlimited website blocking</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="compare-panel" id="panel-goals">
+        <div class="tier-col free">
+          <div class="tier-head">
+            <span class="tier-badge">Free</span>
+            <h4>Goal foundations</h4>
+          </div>
+          <ul>
+            <li><span class="check">✓</span> Up to 7 goals · 5 milestones each</li>
+            <li><span class="check">✓</span> Visual progress bar with % remaining</li>
+            <li><span class="check">✓</span> Deadlines with Gmail notifications</li>
+            <li><span class="check">✓</span> Lock in mode integration</li>
+          </ul>
+        </div>
+        <div class="tier-col premium">
+          <div class="tier-head">
+            <span class="tier-badge gemini">Gemini AI</span>
+            <h4>Goal intelligence</h4>
+          </div>
+          <ul>
+            <li><span class="check">✓</span> AI chatbot for advice & goal breakdown</li>
+            <li><span class="check">✓</span> Time spent per goal analytics</li>
+            <li><span class="check">✓</span> Weekly milestone completion rate</li>
+            <li><span class="check">✓</span> Consistency score & trend graphs</li>
+            <li><span class="check">✓</span> AI assistance to reach your goals</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="premium-section" id="premium">
+    <div class="premium-inner reveal">
+      <div class="premium-copy">
+        <p class="eyebrow">Premium</p>
+        <h2>Your personal AI productivity coach.</h2>
+        <p>Premium weaves Gemini AI through every module — learning your patterns, suggesting better schedules, and keeping you accountable to what matters most.</p>
+        <ul class="premium-list">
+          <li>Smart schedule generation from ambitions</li>
+          <li>Focus style analysis & weekly challenges</li>
+          <li>Goal breakdown chatbot & trend analytics</li>
+        </ul>
+        <a href="flowtime/app.html" class="btn btn-primary">Start for free</a>
+      </div>
+      <div class="premium-visual">
+        <div class="analytics-card">
+          <div class="ac-header">
+            <span>Weekly report</span>
+            <span class="ac-badge">AI Generated</span>
+          </div>
+          <div class="ac-chart">
+            <div class="bar" style="--h:72%"><span>Mon</span></div>
+            <div class="bar" style="--h:45%"><span>Tue</span></div>
+            <div class="bar" style="--h:88%"><span>Wed</span></div>
+            <div class="bar" style="--h:60%"><span>Thu</span></div>
+            <div class="bar" style="--h:95%"><span>Fri</span></div>
+            <div class="bar" style="--h:30%"><span>Sat</span></div>
+            <div class="bar" style="--h:55%"><span>Sun</span></div>
+          </div>
+          <div class="ac-metrics">
+            <div><strong>94%</strong><small>Consistency</small></div>
+            <div><strong>↑ 23%</strong><small>vs last week</small></div>
+            <div><strong>4.2h</strong><small>Deep focus</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tagline-section">
+    <div class="tagline-inner reveal">
+      <h2>All in one app.</h2>
+      <p>No more juggling five different tools. FlowTime is your schedule, your focus room, and your ambition tracker — unified.</p>
+      <a href="flowtime/app.html" class="btn btn-primary btn-lg">
+        Launch FlowTime
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#" class="nav-brand">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="13" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M26 16 L26 26 L33 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        FlowTime
+      </a>
+      <p>Built for people who want to do more, with less noise.</p>
+      <span class="footer-copy">© 2026 FlowTime</span>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

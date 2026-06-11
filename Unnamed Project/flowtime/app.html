@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060608" />
+  <meta name="description" content="FlowTime — Schedule smarter, focus deeper, achieve more." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FlowTime" />
+  <title>FlowTime</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="splash-logo">
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+      <rect width="52" height="52" rx="14" fill="#34d399"/>
+      <circle cx="26" cy="26" r="13" stroke="white" stroke-width="2.5" fill="none"/>
+      <path d="M26 16 L26 26 L33 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>FlowTime</span>
+  </div>
+</div>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen" class="screen hidden">
+  <div class="auth-hero">
+    <svg width="64" height="64" viewBox="0 0 52 52" fill="none">
+      <rect width="52" height="52" rx="14" fill="#34d399"/>
+      <circle cx="26" cy="26" r="13" stroke="white" stroke-width="2.5" fill="none"/>
+      <path d="M26 16 L26 26 L33 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>FlowTime</h1>
+    <p>Schedule smarter. Focus deeper.<br>Achieve more.</p>
+  </div>
+  <div class="auth-form" id="login-form">
+    <h2>Welcome back</h2>
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="you@email.com" />
+    </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="••••••••" />
+    </div>
+    <button class="btn-primary" onclick="login()">Sign in</button>
+    <p class="auth-switch">No account? <a href="#" onclick="showSignup()">Create one</a></p>
+  </div>
+  <div class="auth-form hidden" id="signup-form">
+    <h2>Get started</h2>
+    <div class="input-group">
+      <label>Your name</label>
+      <input type="text" id="signup-name" placeholder="Aziz" />
+    </div>
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="signup-email" placeholder="you@email.com" />
+    </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="signup-password" placeholder="••••••••" />
+    </div>
+    <button class="btn-primary" onclick="signup()">Create account</button>
+    <p class="auth-switch">Already have one? <a href="#" onclick="showLogin()">Sign in</a></p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../index.html" class="back-link" title="Back to site">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+      <div class="topbar-logo">
+        <svg width="28" height="28" viewBox="0 0 52 52" fill="none">
+          <rect width="52" height="52" rx="14" fill="#34d399"/>
+          <circle cx="26" cy="26" r="13" stroke="white" stroke-width="2.5" fill="none"/>
+          <path d="M26 16 L26 26 L33 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>FlowTime</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="streak-badge" id="streak-badge">🔥 <span id="streak-count">0</span></div>
+      <div class="avatar" id="user-avatar" onclick="showProfile()">A</div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tab-bar">
+    <button class="tab active" onclick="switchTab('schedule', this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Schedule
+    </button>
+    <button class="tab" onclick="switchTab('lockin', this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>
+      Lock In
+    </button>
+    <button class="tab" onclick="switchTab('goals', this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      Goals
+    </button>
+  </nav>
+
+  <!-- PAGES -->
+  <main class="main-content">
+
+    <!-- SCHEDULE PAGE -->
+    <section id="page-schedule" class="page active">
+      <div class="page-header">
+        <div>
+          <p class="greeting" id="greeting-text">Good morning</p>
+          <h2 class="username" id="display-name">Aziz</h2>
+        </div>
+        <button class="icon-btn" onclick="openAddTask()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+
+      <div class="day-strip" id="day-strip"></div>
+
+      <div class="progress-summary">
+        <div class="prog-stat">
+          <span id="tasks-done">0</span>
+          <label>Done</label>
+        </div>
+        <div class="prog-bar-wrap">
+          <div class="prog-bar-track"><div class="prog-bar-fill" id="prog-bar-fill"></div></div>
+        </div>
+        <div class="prog-stat right">
+          <span id="tasks-total">0</span>
+          <label>Total</label>
+        </div>
+      </div>
+
+      <div id="task-list" class="task-list"></div>
+      <div id="no-tasks" class="empty-state hidden">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.3"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <p>No tasks for this day</p>
+        <button class="btn-ghost" onclick="openAddTask()">Add your first task</button>
+      </div>
+    </section>
+
+    <!-- LOCK IN PAGE -->
+    <section id="page-lockin" class="page hidden">
+      <div class="page-header">
+        <div>
+          <p class="greeting">Focus session</p>
+          <h2 class="username">Lock In</h2>
+        </div>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="timer-ring-container">
+          <svg class="timer-svg" viewBox="0 0 220 220">
+            <circle class="ring-bg" cx="110" cy="110" r="96"/>
+            <circle class="ring-prog" cx="110" cy="110" r="96" id="ring-prog"/>
+          </svg>
+          <div class="timer-center">
+            <div class="timer-phase" id="timer-phase">Focus</div>
+            <div class="timer-time" id="timer-time">25:00</div>
+            <div class="timer-session" id="timer-session">Session 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preset-section">
+        <p class="section-label">Presets</p>
+        <div class="preset-row" id="preset-row"></div>
+      </div>
+
+      <div class="timer-actions">
+        <button class="timer-btn secondary" id="reset-btn" onclick="resetTimer()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+          Reset
+        </button>
+        <button class="timer-btn primary" id="start-btn" onclick="toggleTimer()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" id="play-icon"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span id="start-label">Start</span>
+        </button>
+        <button class="timer-btn secondary" onclick="openAddPreset()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Custom
+        </button>
+      </div>
+
+      <div class="sound-section">
+        <p class="section-label">Ambient sound</p>
+        <div class="sound-grid" id="sound-grid">
+          <button class="sound-btn active" onclick="selectSound(this,'lofi')">☕ Lo-fi</button>
+          <button class="sound-btn" onclick="selectSound(this,'rain')">🌧 Rain</button>
+          <button class="sound-btn" onclick="selectSound(this,'white')">🌬 White noise</button>
+          <button class="sound-btn" onclick="selectSound(this,'nature')">🌿 Nature</button>
+          <button class="sound-btn" onclick="selectSound(this,'none')">🔇 None</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="sessions-today">0</div>
+          <div class="stat-lbl">Sessions today</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="focus-today">0m</div>
+          <div class="stat-lbl">Focus time</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="best-streak-disp">0</div>
+          <div class="stat-lbl">Best streak</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="total-sessions">0</div>
+          <div class="stat-lbl">Total sessions</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOALS PAGE -->
+    <section id="page-goals" class="page hidden">
+      <div class="page-header">
+        <div>
+          <p class="greeting">Track progress</p>
+          <h2 class="username">Goals</h2>
+        </div>
+        <button class="icon-btn" onclick="openAddGoal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+
+      <div class="goals-summary" id="goals-summary"></div>
+      <div id="goal-list" class="goal-list"></div>
+      <div id="no-goals" class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.3"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <p>No goals yet</p>
+        <button class="btn-ghost" onclick="openAddGoal()">Set your first goal</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODALS -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+
+  <!-- ADD TASK MODAL -->
+  <div class="modal" id="modal-task">
+    <div class="modal-header">
+      <h3>New task</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="input-group">
+      <label>Task name</label>
+      <input type="text" id="task-title-input" placeholder="e.g. Deep work session" />
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label>Start time</label>
+        <input type="time" id="task-start" value="09:00" />
+      </div>
+      <div class="input-group">
+        <label>End time</label>
+        <input type="time" id="task-end" value="10:00" />
+      </div>
+    </div>
+    <div class="input-group">
+      <label>Priority</label>
+      <div class="priority-row">
+        <button class="priority-btn active" data-p="normal" onclick="selectPriority(this)">Normal</button>
+        <button class="priority-btn" data-p="important" onclick="selectPriority(this)">Important</button>
+        <button class="priority-btn" data-p="urgent" onclick="selectPriority(this)">Urgent</button>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="addTask()">Add task</button>
+  </div>
+
+  <!-- ADD GOAL MODAL -->
+  <div class="modal hidden" id="modal-goal">
+    <div class="modal-header">
+      <h3>New goal</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="input-group">
+      <label>Goal name</label>
+      <input type="text" id="goal-title-input" placeholder="e.g. Launch my app" />
+    </div>
+    <div class="input-group">
+      <label>Deadline</label>
+      <input type="date" id="goal-deadline" />
+    </div>
+    <div class="input-group">
+      <label>Color</label>
+      <div class="color-row" id="goal-color-row">
+        <button class="color-dot active" data-color="#34d399" style="background:#34d399" onclick="selectColor(this)"></button>
+        <button class="color-dot" data-color="#1D9E75" style="background:#1D9E75" onclick="selectColor(this)"></button>
+        <button class="color-dot" data-color="#E24B4A" style="background:#E24B4A" onclick="selectColor(this)"></button>
+        <button class="color-dot" data-color="#BA7517" style="background:#BA7517" onclick="selectColor(this)"></button>
+        <button class="color-dot" data-color="#378ADD" style="background:#378ADD" onclick="selectColor(this)"></button>
+      </div>
+    </div>
+    <div class="input-group">
+      <label>Milestones <span style="opacity:0.5;font-weight:400">(one per line)</span></label>
+      <textarea id="goal-milestones" placeholder="Validate idea&#10;Build MVP&#10;Get first users" rows="4"></textarea>
+    </div>
+    <button class="btn-primary" onclick="addGoal()">Add goal</button>
+  </div>
+
+  <!-- ADD PRESET MODAL -->
+  <div class="modal hidden" id="modal-preset">
+    <div class="modal-header">
+      <h3>Custom preset</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="input-group">
+      <label>Preset name</label>
+      <input type="text" id="preset-name-input" placeholder="e.g. Deep Work" />
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label>Focus (min)</label>
+        <input type="number" id="preset-focus" placeholder="25" min="1" max="180" />
+      </div>
+      <div class="input-group">
+        <label>Break (min)</label>
+        <input type="number" id="preset-break" placeholder="5" min="1" max="60" />
+      </div>
+    </div>
+    <button class="btn-primary" onclick="addPreset()">Save preset</button>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal hidden" id="modal-profile">
+    <div class="modal-header">
+      <h3>Profile</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="profile-avatar-lg" id="profile-avatar-lg">A</div>
+    <div class="input-group">
+      <label>Name</label>
+      <input type="text" id="profile-name-input" />
+    </div>
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="profile-email-input" readonly style="opacity:0.5" />
+    </div>
+    <div class="plan-badge" id="plan-badge">Free plan</div>
+    <button class="btn-primary" onclick="saveProfile()">Save changes</button>
+    <button class="btn-ghost" style="margin-top:8px" onclick="logout()">Sign out</button>
+  </div>
+
+</div>
+
+<!-- INSTALL BANNER -->
+<div id="install-banner" class="install-banner hidden">
+  <div>
+    <strong>Install FlowTime</strong>
+    <p>Add to your home screen for the best experience</p>
+  </div>
+  <button onclick="installApp()">Install</button>
+  <button class="dismiss" onclick="dismissInstall()">✕</button>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
